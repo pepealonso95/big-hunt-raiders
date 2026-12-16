@@ -33,7 +33,7 @@
       'Heal as a stag, defend as a bear, pounce as a puma or take flight as an owl. Your skill changes with your shape.', 'branching antlers and a living staff']
   ];
 
-  const section = document.getElementById('heroes');
+  const section = document.getElementById('raiders');
   const roster = section.querySelector('.roster');
   const panel = section.querySelector('#hero-profile');
   const painting = panel.querySelector('img');

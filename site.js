@@ -84,7 +84,7 @@ const modes = [
    'Make your offering at Sunfall Ruins, face the boss together and carry the trophy back to the village.'],
   ['Choose 2v2, 3v3 or 4v4. The first team to score 12 knockouts wins the arena.',
    'A downed teammate can still return. Hold the interact button nearby to revive them while a friend covers you.'],
-  ['Try all 15 heroes offline at level eight. Switch heroes with C or D-pad left and try their skills against the targets.',
+  ['Try all 15 Raiders offline at level eight. Switch Raiders with C or D-pad left and try their skills against the targets.',
    'Compare a standing hit with a moving hit, then hold the attack to charge it. Watch your stamina and save enough for a dodge.']
 ];
 

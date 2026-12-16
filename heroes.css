@@ -134,9 +134,12 @@ dialog[data-type=outfit] .content img{
   .wardrobe{grid-column:1/-1}
   .wardrobe button{font-size:14px}
 }
+@media(max-width:385px){
+  #raiders .rule{display:none}
+  #raiders .arrows{margin-left:auto}
+  #raiders h2{font-size:6vw}
+}
 @media(max-width:370px){
-  #heroes .rule{visibility:hidden}
-  #heroes h2{font-size:21px}
   .bio-copy{padding:12px 10px}
   .biography p{min-height:6lh}
   .roster{column-gap:4px}

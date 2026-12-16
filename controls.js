@@ -6,7 +6,7 @@
   const devices = [...guide.querySelectorAll('[data-device]')];
   const actions = [...guide.querySelectorAll('[data-action]')];
   const bindings = {
-    move:  {ps:'Left stick', xbox:'Left stick', keys:'WASD', tip:'Move as you hit to use your hero’s directional attack.'},
+    move:  {ps:'Left stick', xbox:'Left stick', keys:'WASD', tip:'Move as you hit to use your Raider’s directional attack.'},
     lock:  {ps:'L2', xbox:'LT', keys:'Tab', tip:'Hold to track a target. Flick the right stick to switch targets.',
             keyTip:'Hold Tab to track a target. Tap an arrow key to switch targets.'},
     use:   {ps:'Cross', xbox:'A', keys:'E', tip:'Tap to collect loot or the trophy. Hold near a fallen ally to revive them.'},
