@@ -1,0 +1,58 @@
+name: Verify Windows installer
+on: workflow_dispatch
+permissions: {}
+jobs:
+  install:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    env:
+      RELEASE: https://github.com/pepealonso95/big-hunt-raiders/releases/download/v1.0.5
+      SETUP_SHA256: e2792b04e74881b2a9dac7b048a429272cc5df46e59c66876261c3eaf56bbf6e
+      FILE_DIGEST: ef662d425a731ec11e5778d026e6d2aceb6624a63badac5c45c621a1e19bb70e
+    steps:
+      - name: Retrieve and verify the public installer
+        run: |
+          curl.exe --fail --location --silent --show-error --retry 2 "$env:RELEASE/Big-Hunt-Raiders-Windows-Setup.exe" -o setup.exe
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash setup.exe).Hash -ne $env:SETUP_SHA256) { throw 'Installer hash mismatch' }
+      - name: Install and compare all 226 game files to the build
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Big Hunt Raiders"
+          $start = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Big Hunt Raiders.lnk"
+          $setup = Start-Process .\setup.exe -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Setup exited with $($setup.ExitCode)" }
+          if (!(Test-Path $start) -or !(Test-Path "$app\Big Hunt Raiders.exe")) { throw 'Missing launch files' }
+          $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($start)
+          if ($shortcut.TargetPath -ne "$app\Big Hunt Raiders.exe") { throw 'Broken Start shortcut' }
+          $files = Get-ChildItem $app -File -Recurse | Where-Object Name -ne 'Uninstall.exe'
+          if ($files.Count -ne 226) { throw "Unexpected file count $($files.Count)" }
+          $hashes = $files | Get-FileHash | ForEach-Object { $_.Hash.ToLowerInvariant() } | Sort-Object
+          $bytes = [Text.Encoding]::ASCII.GetBytes(($hashes -join "`n"))
+          if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)) -ne $env:FILE_DIGEST) { throw 'Game files changed' }
+          Write-Host "Verified $($files.Count) files and the Start menu shortcut."
+      - name: Start the Windows player
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Big Hunt Raiders"
+          $log = "$env:RUNNER_TEMP\player.log"
+          $game = Start-Process "$app\Big Hunt Raiders.exe" -WorkingDirectory $app -ArgumentList "-screen-fullscreen 0 -screen-width 960 -screen-height 600 -force-d3d11 -logFile `"$log`"" -PassThru
+          try {
+            Start-Sleep -Seconds 25
+            $lines = Get-Content $log
+            $lines | Select-String 'Initialize engine|Renderer:|Direct3D|Exception|Failed to load|GfxDevice|Ready|UnloadTime|Input System'
+            if ($game.HasExited -or !($lines -match 'Initialize engine') -or ($lines -match 'Unhandled exception|NullReferenceException|DllNotFoundException|Fatal error')) { throw 'Player startup failed' }
+            Write-Host "Windows player running after 25 seconds."
+          } finally {
+            if (!$game.HasExited) {
+              $null = $game.CloseMainWindow()
+              if (!$game.WaitForExit(10000)) { $game.Kill(); $game.WaitForExit() }
+            }
+          }
+      - name: Check uninstall and removal of shortcuts and app registration
+        if: always()
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Big Hunt Raiders"
+          $start = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Big Hunt Raiders.lnk"
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\BigHuntRaiders'
+          if (!(Test-Path $key)) { throw 'No Windows app registration' }
+          $uninstall = Start-Process "$app\Uninstall.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path "$app\Big Hunt Raiders.exe") -or (Test-Path $start) -or (Test-Path $key)) { throw 'Incomplete uninstall' }
+          Write-Host 'Uninstall verified.'
