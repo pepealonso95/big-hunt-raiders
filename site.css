@@ -264,7 +264,7 @@ dialog[data-type="mode"]{width:min(92vw,680px)}
   .bar .small{padding:0 12px}
   .actions{gap:7px}
   .actions .btn:not(.small){width:48%;gap:5px}
-  .intro p{max-width:265px;line-height:1.55}
+  .intro p{font-size:clamp(14px,4.4vw,16px);line-height:1.55}
   .section-heading{gap:10px}
   .tabs button{font-size:13px}
 }

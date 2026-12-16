@@ -2,7 +2,7 @@
 
 [Play the game](https://bighuntraiders.com/) · [Download for Windows or Mac](https://github.com/pepealonso95/big-hunt-raiders/releases/latest) · [Get help](https://bighuntraiders.com/support/)
 
-[Meet the Raiders](https://bighuntraiders.com/#raiders) and take on the Big Hunt. Bring the boss’s head back to your village to win, even if you have to steal it on the way home.
+[Meet the Raiders](https://bighuntraiders.com/#raiders) and take on the Big Hunt. Bring the Sovereign’s head back to your village to win, even if you have to steal it on the way home.
 
 Play locally with up to eight players. In a private online hunt, up to four friends can share a screen and join others online.
 

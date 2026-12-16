@@ -76,12 +76,12 @@ new ResizeObserver(updatePager).observe(track);
 updatePager();
 
 const modes = [
-  ['Hunt monsters, loot treasure and upgrade your armor. Track down your crew’s Keepers and offer their relics at Sunfall Ruins to wake the boss.',
-   'Bring the boss’s head to your village circle to win. If your rivals claim it first, intercept their carrier and steal it before they get home.'],
-  ['The two crews share a target of five relics. Take them to Sunfall Ruins to summon the boss.',
+  ['Hunt monsters, loot treasure and upgrade your armor. Track down your crew’s Keepers and offer their relics at Sunfall Ruins to wake the Sovereign.',
+   'Bring the Sovereign’s head to your village circle to win. If your rivals claim it first, intercept their carrier and steal it before they get home.'],
+  ['The two crews share a target of five relics. Take them to Sunfall Ruins to summon the Sovereign.',
    'Watch the other crew on the way back. The trophy changes hands if the carrier falls and a rival grabs it.'],
   ['Explore Tempest Island alone or with up to three friends. Follow the tracks to a Keeper in each of nine regions.',
-   'Make your offering at Sunfall Ruins, face the boss together and carry the trophy back to the village.'],
+   'Make your offering at Sunfall Ruins, face the Sovereign together and carry the trophy back to the village.'],
   ['Choose 2v2, 3v3 or 4v4. The first team to score 12 knockouts wins the arena.',
    'A downed teammate can still return. Hold the interact button nearby to revive them while a friend covers you.'],
   ['Try all 15 Raiders offline at level eight. Switch Raiders with C or D-pad left and try their skills against the targets.',
