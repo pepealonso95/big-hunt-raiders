@@ -1,0 +1,184 @@
+const one = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const menu = one('.menu');
+const nav = one('nav');
+
+function toggleNav(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.onclick = () => toggleNav(!nav.classList.contains('open'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleNav(false);
+});
+function highlightNav() {
+  const links = all('nav a[href^="#"]');
+  const current = links.findLast(a => one(a.hash).getBoundingClientRect().top <= 140);
+  const downloading = one('#download').getBoundingClientRect().top < innerHeight * .55;
+  links.forEach(a => {
+    if (a === current && !downloading) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+}
+addEventListener('scroll', highlightNav, {passive:true});
+highlightNav();
+
+const sparks = one('.sparks');
+for (let i = 1; i <= 22; i++) {
+  const fleck = document.createElement('i');
+  fleck.style.left = (i * 37 % 100) + '%';
+  fleck.style.bottom = (i * 29 % 55) + '%';
+  fleck.style.animationDelay = -i * 1.37 + 's';
+  fleck.style.animationDuration = (8 + i % 6) + 's';
+  sparks.append(fleck);
+}
+
+const track = one('.track');
+const cards = all('.mode');
+const pager = one('.pager');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function stride() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+function pageCount() { return 1 + Math.round((track.scrollWidth - track.clientWidth) / stride()); }
+function currentPage() { return Math.round(track.scrollLeft / stride()); }
+function pageTo(index) {
+  track.scrollTo({ left: stride() * index, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+}
+function updatePager() {
+  const count = pageCount(), page = currentPage();
+  if (pager.children.length !== count) {
+    pager.replaceChildren();
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', 'Show modes starting with ' + cards[i].querySelector('span').textContent);
+      dot.onclick = () => pageTo(i);
+      pager.append(dot);
+    }
+  }
+  [...pager.children].forEach((button, i) => {
+    if (i === page) button.setAttribute('aria-current','true');
+    else button.removeAttribute('aria-current');
+  });
+  one('#modes .prev').disabled = page === 0;
+  one('#modes .next').disabled = page === count - 1;
+}
+one('#modes .prev').onclick = () => pageTo(currentPage()-1);
+one('#modes .next').onclick = () => pageTo(currentPage()+1);
+track.addEventListener('scroll', updatePager, {passive:true});
+new ResizeObserver(updatePager).observe(track);
+updatePager();
+
+const modes = [
+  ['Each crew tracks eight Keepers. The first crew to offer all eight relics at Sunfall Ruins wakes the boss for everyone.',
+   'Either team can grab the trophy. Protect your carrier or cut off your rivals before they get home.'],
+  ['The two crews share a target of five relics. Take them to Sunfall Ruins to summon the boss.',
+   'Watch the other crew on the way back. The trophy changes hands if the carrier falls and a rival grabs it.'],
+  ['Explore Tempest Island alone or with up to three friends. Follow the tracks to a Keeper in each of nine regions.',
+   'Make your offering at Sunfall Ruins, face the boss together and carry the trophy back to the village.'],
+  ['Choose 2v2, 3v3 or 4v4. The first team to score 12 knockouts wins the arena.',
+   'A downed teammate can still return. Hold the interact button nearby to revive them while a friend covers you.'],
+  ['Try all 15 heroes offline at level eight. Switch heroes with C or D-pad left and try their skills against the targets.',
+   'Compare a standing hit with a moving hit, then hold the attack to charge it. Watch your stamina and save enough for a dodge.']
+];
+
+const viewer = one('#viewer');
+const content = one('.content');
+const heading = one('#viewer-title');
+const shots = all('.shots img');
+let photo = 0;
+function openViewer(type, title, ...children) {
+  viewer.dataset.type = type;
+  heading.textContent = title;
+  viewer.querySelector('.arrows')?.remove();
+  content.replaceChildren(...children);
+  viewer.showModal();
+}
+viewer.addEventListener('close', () => {
+  const video = viewer.querySelector('video');
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+  content.replaceChildren();
+});
+one('.close').onclick = () => viewer.close();
+viewer.onclick = event => {
+  if (event.target === viewer) {
+    const box = viewer.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+  }
+};
+cards.forEach((card, index) => {
+  card.onclick = () => {
+    const copy = document.createElement('div');
+    copy.className = 'copy';
+    modes[index].forEach(text => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      copy.append(p);
+    });
+    const guide = document.createElement('a');
+    guide.href = '#how-to-play';
+    guide.textContent = 'How to play →';
+    guide.onclick = () => {
+      viewer.close();
+      one(index === 4 ? '[data-page=controls]' : index === 2 ? '[data-page=start]' : '[data-page=friends]').click();
+    };
+    copy.append(guide);
+    openViewer('mode', card.querySelector('span').textContent, card.querySelector('img').cloneNode(), copy);
+  };
+});
+all('[data-page]').forEach(button => {
+  button.onclick = () => {
+    all('[data-page]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    all('.lesson').forEach(page => page.hidden = page.id !== button.dataset.page);
+  };
+});
+all('[data-film]').forEach(button => {
+  button.onclick = () => {
+    const video = document.createElement('video');
+    const trailer = button.dataset.film === 'trailer';
+    video.controls = true;
+    video.playsInline = true;
+    video.src = 'media/' + button.dataset.film + '.mp4';
+    video.poster = trailer ? 'media/share.jpg' : 'media/05-Waterfall.webp';
+    const fallback = document.createElement('a');
+    fallback.href = video.src;
+    fallback.textContent = 'Open video';
+    video.append(fallback);
+    openViewer('film', trailer ? 'Big Hunt Raiders • Trailer' : 'Combat with Ardan', video);
+    video.play().catch(() => { /* Native controls remain available. */ });
+  };
+});
+
+function showPhoto(index) {
+  photo = (index + shots.length) % shots.length;
+  heading.textContent = shots[photo].alt;
+  const img = shots[photo].cloneNode();
+  img.src = shots[photo].dataset.full;
+  img.fetchPriority = 'high';
+  content.replaceChildren(img);
+}
+shots.forEach((shot, index) => {
+  shot.parentNode.onclick = () => {
+    openViewer('gallery', shot.alt);
+    const arrows = one('#modes .arrows').cloneNode(true);
+    [...arrows.children].forEach((btn,i) => {
+      btn.disabled = false;
+      btn.setAttribute('aria-label',i ? 'Next screenshot' : 'Previous screenshot');
+      btn.onclick = () => showPhoto(photo + (i ? 1 : -1));
+    });
+    viewer.querySelector('.close').before(arrows);
+    showPhoto(index);
+  };
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleNav(false);
+    menu.focus();
+  }
+  if (viewer.open && viewer.dataset.type === 'gallery') {
+    if (event.key === 'ArrowLeft') showPhoto(photo - 1);
+    if (event.key === 'ArrowRight') showPhoto(photo + 1);
+  }
+});
