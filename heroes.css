@@ -1,0 +1,143 @@
+/* Keep the site navigation centered as the hero guide joins the menu. */
+@media(min-width:936px) and (max-width:1250px){
+  .bar{width:94%;gap:10px}
+  .bar nav{gap:clamp(12px,1.6vw,20px)}
+  .bar .brand{gap:6px;font-size:clamp(14px,1.48vw,18px)}
+  .bar .brand img{width:42px;height:42px}
+  .bar nav a{font-size:14px}
+}
+#start a{font-weight:750;color:var(--gold);text-decoration:underline;text-underline-offset:.18em}
+.crew{
+  display:grid;align-items:center;grid-template-columns:minmax(0,39fr) minmax(0,61fr);
+  gap:clamp(24px,3.9vw,72px)
+}
+.roster{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;
+  gap:clamp(15px,1.6vw,26px) clamp(6px,1vw,19px)
+}
+.roster button{
+  position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;
+  color:var(--muted);font-size:clamp(13px,1.05vw,16px);font-weight:700;line-height:1.35;gap:8px
+}
+.roster img{
+  border:1px solid #b59b6b;border-radius:50%;padding:3px;background:#06212a;
+  width:min(100%,88px);height:auto;aspect-ratio:1;
+  box-shadow:0 4px 11px #0005;transition:transform .18s,border-color .18s,box-shadow .18s
+}
+.roster button:hover,.roster button[aria-selected=true]{color:var(--gold)}
+.roster button:hover img{transform:translateY(-3px);border-color:var(--gold)}
+.roster button[aria-selected=true] img{
+  border-color:#ffedb9;box-shadow:0 0 0 2px #dfa342,0 0 18px #f9ac494d
+}
+.roster button[aria-selected=true]:after{
+  content:"";position:absolute;width:8px;height:8px;bottom:calc(1.35em + 3px);
+  background:#ffde90;transform:rotate(45deg);border:1px solid #6c4a1f
+}
+#hero-profile{
+  display:grid;isolation:isolate;grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+  grid-template-rows:1fr auto;background:radial-gradient(ellipse at top left,#174452,#092931 55%,#051c24);
+  border:1px solid #a3844fa6;border-radius:10px;overflow:hidden;
+  box-shadow:0 14px 42px #0003;min-height:clamp(340px,28vw,430px)
+}
+.illustration{
+  position:relative;display:grid;place-items:center;grid-row:1/3;
+  cursor:zoom-in;isolation:isolate;min-width:0;
+  background:radial-gradient(ellipse at center,#fff8e6 20%,#fce3b9 67%,#d5a25d);
+  box-shadow:inset 0 0 36px #683b162e;border-right:1px solid #eac27d
+}
+.illustration:after{
+  content:"";position:absolute;inset:8px;pointer-events:none;
+  border:1px solid #845e2778;outline:1px solid #fff2b955;outline-offset:2px;
+  border-radius:4px
+}
+.illustration img{
+  position:absolute;width:auto;height:auto;max-width:calc(100% - 27px);max-height:calc(100% - 32px);
+  mix-blend-mode:multiply;filter:brightness(1.15) saturate(1.04);
+  mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);
+  mask-composite:intersect
+}
+.illustration svg{
+  position:absolute;right:14px;bottom:14px;padding:4px;border-radius:50%;
+  width:29px;height:29px;fill:none;background:#fff2cdde;color:#594621;box-shadow:0 1px 4px #683b1633
+}
+.illustration:hover svg{background:#fff9ea;color:#07323b}
+.illustration:focus-visible{outline:3px solid #063b48;outline-offset:-6px}
+dialog[data-type=outfit]{width:min(96vw,700px,calc(90dvh - 50px))}
+dialog[data-type=outfit] .content{background:#faedd5}
+dialog[data-type=outfit] .content img{
+  width:100%;height:auto;max-height:calc(93dvh - 72px);object-fit:contain;margin:auto;
+  background:transparent
+}
+.biography{padding:clamp(19px,2.1vw,34px);align-self:center}
+.profession,.biography dt{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.profession{color:#7ee9ca}
+.biography h3{font:750 clamp(34px,3.4vw,58px)/1.2 var(--type);margin:3px 0 12px;color:var(--paper)}
+.biography p{
+  font-size:clamp(14px,1.15vw,18px);line-height:1.6;color:#d2e2de;
+  text-wrap:pretty;min-height:4lh
+}
+.biography dl{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;
+  border-top:1px solid #a3844f80;padding-top:15px;margin:16px 0 0
+}
+.biography dt{color:var(--muted);line-height:1.4}
+.biography dd{margin:5px 0 0;font-size:clamp(14px,1.1vw,17px);font-weight:750;line-height:1.38;color:var(--gold);text-wrap:balance}
+.wardrobe{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:#031a22;border-top:1px solid #a3844f70
+}
+.wardrobe button{
+  color:var(--muted);min-height:48px;display:grid;place-content:center;
+  font-size:clamp(13px,1.03vw,16px);font-weight:750;line-height:1.2
+}
+.wardrobe button+button{border-left:1px solid #a3844f54}
+.wardrobe button:hover,.wardrobe button[aria-pressed=true]{
+  color:var(--gold);background:linear-gradient(0deg,#f5be5a22,transparent)
+}
+.wardrobe button[aria-pressed=true]{box-shadow:inset 0 -3px var(--gold)}
+.wardrobe button:focus-visible{outline-offset:-4px}
+@media(max-width:1120px){
+  .crew{gap:26px;grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+  #hero-profile{grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+  .biography{padding:18px}
+  .biography dl{gap:10px}
+  .biography dt{font-size:10px;letter-spacing:.09em}
+  .biography p{min-height:5lh}
+}
+@media(max-width:935px){
+  .crew{display:flex;flex-direction:column;gap:24px}
+  .roster{width:100%;max-width:660px;gap:15px 14px}
+  .roster button{font-size:14px}
+  .roster img{max-width:72px}
+  #hero-profile{width:100%;max-width:700px;min-height:320px}
+  .biography{padding:24px}
+  .biography p{min-height:4lh;font-size:16px}
+}
+@media(max-width:640px){
+  .crew{gap:18px}
+  .roster{gap:12px 6px}
+  .roster button{font-size:clamp(11px,3.1vw,14px);gap:5px}
+  .roster img{max-width:57px;padding:2px}
+  .roster button[aria-selected=true]:after{bottom:calc(1.35em + 1px);width:6px;height:6px}
+  #hero-profile{min-height:0;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+  .illustration{grid-row:1}
+  .illustration:after{inset:5px}
+  .illustration img{max-width:calc(100% - 14px);max-height:calc(100% - 18px)}
+  .illustration svg{width:23px;height:23px;right:8px;bottom:8px}
+  .biography{display:contents}
+  .bio-copy{padding:17px 14px;align-self:center}
+  .profession{font-size:10px}
+  .biography h3{font-size:clamp(25px,6vw,33px);margin:4px 0 7px}
+  .biography p{font-size:clamp(13px,3.1vw,15px);line-height:1.52;min-height:5lh}
+  .biography dl{grid-column:1/-1;gap:10px;margin:0;padding:13px 9px;text-align:center}
+  .biography dd{margin:3px 0 0;font-size:14px}
+  .wardrobe{grid-column:1/-1}
+  .wardrobe button{font-size:14px}
+}
+@media(max-width:370px){
+  #heroes .rule{visibility:hidden}
+  #heroes h2{font-size:21px}
+  .bio-copy{padding:12px 10px}
+  .biography p{min-height:6lh}
+  .roster{column-gap:4px}
+}

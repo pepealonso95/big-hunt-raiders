@@ -37,13 +37,21 @@ const track = one('.track');
 const cards = all('.mode');
 const pager = one('.pager');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-function stride() { return cards[1].offsetLeft - cards[0].offsetLeft; }
-function pageCount() { return 1 + Math.round((track.scrollWidth - track.clientWidth) / stride()); }
-function currentPage() { return Math.round(track.scrollLeft / stride()); }
+function stride() {
+  return Math.max(1, cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left);
+}
+function pageCount() {
+  const extra = Math.max(0, track.scrollWidth - track.clientWidth);
+  return Math.min(cards.length, 1 + Math.round(extra / stride()));
+}
+function currentPage() {
+  return Math.max(0, Math.min(pageCount() - 1, Math.round(track.scrollLeft / stride())));
+}
 function pageTo(index) {
   track.scrollTo({ left: stride() * index, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
 }
 function updatePager() {
+  if (!track.clientWidth) return;
   const count = pageCount(), page = currentPage();
   if (pager.children.length !== count) {
     pager.replaceChildren();
@@ -68,8 +76,8 @@ new ResizeObserver(updatePager).observe(track);
 updatePager();
 
 const modes = [
-  ['Each crew tracks eight Keepers. The first crew to offer all eight relics at Sunfall Ruins wakes the boss for everyone.',
-   'Either team can grab the trophy. Protect your carrier or cut off your rivals before they get home.'],
+  ['Hunt monsters, loot treasure and upgrade your armor. Track down your crew’s Keepers and offer their relics at Sunfall Ruins to wake the boss.',
+   'Bring the boss’s head to your village circle to win. If your rivals claim it first, intercept their carrier and steal it before they get home.'],
   ['The two crews share a target of five relics. Take them to Sunfall Ruins to summon the boss.',
    'Watch the other crew on the way back. The trophy changes hands if the carrier falls and a rival grabs it.'],
   ['Explore Tempest Island alone or with up to three friends. Follow the tracks to a Keeper in each of nine regions.',
@@ -159,7 +167,7 @@ cards.forEach((card, index) => {
     guide.textContent = 'How to play →';
     guide.onclick = () => {
       viewer.close();
-      showLesson(index === 4 ? 'controls' : index === 2 ? 'start' : 'friends');
+      showLesson(index === 4 ? 'controls' : index === 0 || index === 2 ? 'start' : 'friends');
     };
     copy.append(guide);
     openViewer('mode', card.querySelector('span').textContent, card.querySelector('img').cloneNode(), copy);

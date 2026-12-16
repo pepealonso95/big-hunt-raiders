@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Big Hunt Raiders — Free on Windows and Mac</title>
-  <meta name="description" content="Hunt the boss and bring the trophy home before the other crew steals it. Play Big Hunt Raiders solo, in split screen or online with up to eight players.">
+  <meta name="description" content="Play Big Hunt Raiders in split-screen, online, or both. Hunt monsters, loot treasure and steal the boss’s head. Free on Windows and Mac.">
   <meta name="theme-color" content="#061c22">
   <meta property="og:title" content="Big Hunt Raiders">
-  <meta property="og:description" content="Two crews. One trophy. Play free on Windows and Mac.">
+  <meta property="og:description" content="Claim the boss’s head or steal it from your rivals. Bring it home to win.">
   <meta property="og:image" content="https://bighuntraiders.com/media/share.jpg">
   <meta property="og:url" content="https://bighuntraiders.com/">
   <meta property="og:type" content="website">
@@ -16,8 +16,10 @@
   <link rel="icon" href="media/lion.webp">
   <link rel="preload" as="image" href="media/tempest.webp">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="heroes.css">
   <link rel="stylesheet" href="controls.css">
   <script defer src="site.js"></script>
+  <script defer src="heroes.js"></script>
   <script defer src="controls.js"></script>
 </head>
 <body>
@@ -38,6 +40,7 @@
       <nav id="nav" aria-label="Main">
         <a href="#home" aria-current="location">Home</a>
         <a href="#modes">Game modes</a>
+        <a href="#heroes">Heroes</a>
         <a href="#how-to-play">How to play</a>
         <a href="#gallery">Gallery</a>
         <a href="support/">Support</a>
@@ -60,7 +63,7 @@
             <svg aria-hidden="true"><use href="#play"/></svg>
           </button>
         </div>
-        <p>Break the seals. Hunt the boss. <span>Bring it home. Or steal it.</span></p>
+        <p>Bring the boss’s head home to win. <span>Play split-screen, online, or both.</span></p>
         <div class="actions">
           <a class="btn" href="#download"><svg><use href="#download-icon"/></svg>Download free</a>
           <button class="btn dark" data-film="trailer" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#sound"/></svg>Play with sound</button>
@@ -87,6 +90,41 @@
       </div>
       <div class="pager" aria-label="Game modes carousel"></div>
     </section>
+    <section class="wrap" id="heroes" aria-labelledby="heroes-title">
+      <div class="section-heading">
+        <h2 id="heroes-title">Meet the heroes</h2>
+        <div class="rule"></div>
+        <div class="arrows">
+          <button class="arrow prev" aria-label="Previous hero"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          <button class="arrow next" aria-label="Next hero"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div class="crew">
+        <div class="roster" role="tablist" aria-label="Choose a hero"></div>
+        <div id="hero-profile" role="tabpanel" tabindex="0" aria-label="Hero profile">
+          <button class="illustration" aria-haspopup="dialog" aria-label="Enlarge Lio’s outfit">
+            <img src="media/heroes/lio-veteran.webp" alt="Lio in his veteran outfit" loading="lazy" decoding="async">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="biography" aria-live="polite" aria-atomic="true">
+            <div class="bio-copy">
+              <div class="profession"></div>
+              <h3></h3>
+              <p></p>
+            </div>
+            <dl>
+              <div><dt>Skill</dt><dd class="skill"></dd></div>
+              <div><dt>Class action</dt><dd class="signature"></dd></div>
+            </dl>
+          </div>
+          <div class="wardrobe" role="group" aria-label="Preview outfit">
+            <button data-look="castaway" aria-pressed="false">Castaway</button>
+            <button data-look="veteran" aria-pressed="true">Veteran</button>
+            <button data-look="legend" aria-pressed="false">Legend</button>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="wrap" id="how-to-play" aria-labelledby="how-title">
       <div class="section-heading"><h2 id="how-title">How to play</h2><div class="rule"></div></div>
       <div class="guide">
@@ -97,10 +135,10 @@
             <button aria-pressed="false" data-page="friends" aria-controls="friends">Multiplayer</button>
           </div>
           <div id="start" class="lesson">
-            <h3>Start with Expedition</h3>
-            <p>Choose <strong>Expedition → Local</strong> and pick one of 15 heroes. Ardan can block while you learn the timing. Press Enter or the bottom controller button to ready up.</p>
-            <h3>Follow the tracks</h3>
-            <p>Open your map and head for a Keeper. Inspect glowing tracks with <strong>E</strong> or <strong>Cross / A</strong>. Defeat each region’s Keeper to break its seal. Offer all nine relics at Sunfall Ruins.</p>
+            <h3>Gear up for the Big Hunt</h3>
+            <p>Choose <strong>Big Hunt</strong> and <a href="#heroes">pick a hero</a>. Hunt monsters and loot chests. Spend coins at the trader to level up, then take hides and crystals to the armorer.</p>
+            <h3>Break the seals</h3>
+            <p>Inspect glowing tracks with <strong>E</strong> or <strong>Cross / A</strong>. Hunt down your crew’s Keepers to break their seals. Offer the relics at Sunfall Ruins to wake the boss.</p>
             <h3>Get the trophy home</h3>
             <p>Carry the boss’s head into your village circle to win. The carrier slows down and can’t attack. In rival hunts, you can intercept the other crew, knock down their carrier and steal the head.</p>
           </div>
@@ -131,7 +169,7 @@
             <h3>Share a screen</h3>
             <p>Choose a mode, then <strong>Local</strong>. Each player joins with the bottom button on a controller. Up to eight can play on one computer. To use phones, select <strong>Phones</strong> on the main menu and scan the code on the same Wi-Fi.</p>
             <h3>Host a private game</h3>
-            <p>Choose <strong>Online</strong>, add up to four local players and select <strong>Private</strong>. Share the six-character room code. Friends choose <strong>Join Tide</strong> or <strong>Join Ember</strong>, enter the code and select Ready. The host starts the game.</p>
+            <p><strong>Play split-screen online.</strong> Share a screen with up to three friends and team up with others online. Choose <strong>Online</strong>, add your local players and select <strong>Private</strong>. Share the six-character room code. Friends choose <strong>Join Tide</strong> or <strong>Join Ember</strong>, enter the code and select Ready. The host starts the game.</p>
             <p>Play 2v2, 3v3 or 4v4 with bots filling empty seats. For co-op, choose Expedition and join Tide with up to four players total.</p>
           </div>
         </div>
@@ -146,10 +184,10 @@
       <div class="section-heading"><h2 id="gallery-title">In the game</h2><div class="rule"></div></div>
       <div class="shots">
         <button><img fetchpriority="low" src="media/02-Follow-the-trail-thumb.webp" data-full="media/02-Follow-the-trail.webp" alt="Following a trail across the lagoon"></button>
-        <button><img fetchpriority="low" src="media/03-Skirmish-thumb.webp" data-full="media/03-Skirmish.webp" alt="Split-screen Skirmish in the arena"></button>
+        <button><img fetchpriority="low" src="media/eight-local-thumb.webp" data-full="media/eight-local.webp" alt="Eight players on one screen"></button>
         <button><img fetchpriority="low" src="media/06-Sunfall-Ruins-thumb.webp" data-full="media/06-Sunfall-Ruins.webp" alt="Waking the boss at Sunfall Ruins"></button>
-        <button><img fetchpriority="low" src="media/04-Split-screen-offering-thumb.webp" data-full="media/04-Split-screen-offering.webp" alt="Making a relic offering in split screen"></button>
-        <button><img fetchpriority="low" src="media/01-Critical-hit-thumb.webp" data-full="media/01-Critical-hit.webp" alt="Landing a critical hit in the forest"></button>
+        <button><img fetchpriority="low" src="media/split-online-thumb.webp" data-full="media/split-online.webp" alt="Playing split-screen online"></button>
+        <button><img fetchpriority="low" src="media/rimevault-thumb.webp" data-full="media/rimevault.webp" alt="Hunting Rimevault together"></button>
         <button><img fetchpriority="low" src="media/07-Island-scout-thumb.webp" data-full="media/07-Island-scout.webp" alt="Scouting the Glass Dunes"></button>
       </div>
     </section>
@@ -157,7 +195,7 @@
       <div class="wrap">
         <svg class="gleam"><use href="#star"/></svg>
         <h2 id="download-title">Download free</h2>
-        <p class="version"><span>Version 1.0 · Build 5</span> Solo, split screen and private online games</p>
+        <p class="version"><span>Version 1.0 · Build 5</span> Solo, local split-screen and online play with friends</p>
         <div class="platforms">
           <div>
             <a class="btn" href="https://github.com/pepealonso95/big-hunt-raiders/releases/download/v1.0.5/Big-Hunt-Raiders-Windows-Setup.exe"><svg><use href="#windows"/></svg>Windows</a>

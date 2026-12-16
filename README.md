@@ -2,7 +2,9 @@
 
 [Play the game](https://bighuntraiders.com/) · [Download for Windows or Mac](https://github.com/pepealonso95/big-hunt-raiders/releases/latest) · [Get help](https://bighuntraiders.com/support/)
 
-Hunt the boss on Tempest Island. Either crew can take the trophy, even on the run home.
+[Meet the heroes](https://bighuntraiders.com/#heroes) and take on the Big Hunt. Bring the boss’s head back to your village to win, even if you have to steal it on the way home.
+
+Play locally with up to eight players. In a private online hunt, up to four friends can share a screen and join others online.
 
 This repository hosts the official website and desktop downloads. The Windows installer and Mac disk image are under Releases.
 
