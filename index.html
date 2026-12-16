@@ -16,7 +16,9 @@
   <link rel="icon" href="media/lion.webp">
   <link rel="preload" as="image" href="media/tempest.webp">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="controls.css">
   <script defer src="site.js"></script>
+  <script defer src="controls.js"></script>
 </head>
 <body>
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -79,10 +81,10 @@
       <div class="section-heading"><h2 id="how-title">How to play</h2><div class="rule"></div></div>
       <div class="guide">
         <div>
-          <div class="tabs" aria-label="Player guides">
-            <button aria-pressed="true" data-page="start">First hunt</button>
-            <button aria-pressed="false" data-page="controls">Controls</button>
-            <button aria-pressed="false" data-page="friends">Multiplayer</button>
+          <div class="tabs" role="group" aria-label="Player guides">
+            <button aria-pressed="true" data-page="start" aria-controls="start">First hunt</button>
+            <button aria-pressed="false" data-page="controls" aria-controls="controls">Controls</button>
+            <button aria-pressed="false" data-page="friends" aria-controls="friends">Multiplayer</button>
           </div>
           <div id="start" class="lesson">
             <h3>Start with Expedition</h3>
@@ -93,20 +95,27 @@
             <p>When the boss falls, pick up the trophy and carry it into your village circle. The carrier slows down and can’t attack. In rival hunts, either crew can steal it.</p>
           </div>
           <div id="controls" class="lesson" hidden>
-            <table>
-              <thead><tr><th>Action</th><th>Keyboard</th><th>PS / Xbox</th></tr></thead>
-              <tbody>
-                <tr><td>Move</td><td>WASD</td><td>Left stick</td></tr>
-                <tr><td>Hit</td><td>J</td><td>Square / X</td></tr>
-                <tr><td>Equipped skill</td><td>K</td><td>Triangle / Y</td></tr>
-                <tr><td>Class action</td><td>Left Shift</td><td>R2 / RT</td></tr>
-                <tr><td>Dodge</td><td>Space</td><td>Circle / B</td></tr>
-                <tr><td>Lock on</td><td>Hold Tab</td><td>Hold L2 / LT</td></tr>
-                <tr><td>Interact</td><td>E</td><td>Cross / A</td></tr>
-                <tr><td>Map</td><td>M</td><td>D-pad up</td></tr>
-              </tbody>
-            </table>
-            <p>Stand still or move to change your basic hit. Attacks and dodges share stamina. Hold Dodge to sprint.</p>
+            <div class="devices" role="group" aria-label="Input device">
+              <button data-device="ps" aria-pressed="true">PlayStation</button>
+              <button data-device="xbox" aria-pressed="false">Xbox</button>
+              <button data-device="keys" aria-pressed="false">Keyboard</button>
+            </div>
+            <div class="bindings" role="group" aria-label="Select an action to see its controls">
+              <div class="diagram" aria-hidden="true"></div>
+              <div class="binding-list">
+                <button data-action="move">Move</button>
+                <button data-action="lock">Lock on</button>
+                <button data-action="use">Interact</button>
+                <button data-action="map">Map</button>
+              </div>
+              <div class="binding-list">
+                <button data-action="hit">Hit</button>
+                <button data-action="skill">Equipped skill</button>
+                <button data-action="class">Class action</button>
+                <button data-action="dodge">Dodge</button>
+              </div>
+            </div>
+            <div class="hint"><svg aria-hidden="true"><use href="#star"/></svg><p aria-live="polite" aria-atomic="true"></p></div>
           </div>
           <div id="friends" class="lesson" hidden>
             <h3>Share a screen</h3>

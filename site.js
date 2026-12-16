@@ -118,22 +118,35 @@ cards.forEach((card, index) => {
       copy.append(p);
     });
     const guide = document.createElement('a');
-    guide.href = '#how-to-play';
+    guide.href = index === 4 ? '#controls' : '#how-to-play';
     guide.textContent = 'How to play →';
     guide.onclick = () => {
       viewer.close();
-      one(index === 4 ? '[data-page=controls]' : index === 2 ? '[data-page=start]' : '[data-page=friends]').click();
+      showLesson(index === 4 ? 'controls' : index === 2 ? 'start' : 'friends');
     };
     copy.append(guide);
     openViewer('mode', card.querySelector('span').textContent, card.querySelector('img').cloneNode(), copy);
   };
 });
+function showLesson(id) {
+  all('[data-page]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.page === id)));
+  all('.lesson').forEach(page => page.hidden = page.id !== id);
+}
 all('[data-page]').forEach(button => {
   button.onclick = () => {
-    all('[data-page]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-    all('.lesson').forEach(page => page.hidden = page.id !== button.dataset.page);
+    showLesson(button.dataset.page);
+    const hash = button.dataset.page === 'controls' ? '#controls' : '#how-to-play';
+    history.replaceState(null, '', hash);
   };
 });
+function locateGuide() {
+  if (location.hash === '#controls') {
+    showLesson('controls');
+    one('#how-to-play').scrollIntoView({behavior: 'instant'});
+  }
+}
+addEventListener('hashchange', locateGuide);
+locateGuide();
 all('[data-film]').forEach(button => {
   button.onclick = () => {
     const video = document.createElement('video');

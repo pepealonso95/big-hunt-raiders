@@ -105,11 +105,7 @@ h2{font:750 clamp(31px,2.75vw,53px)/1.2 var(--type);letter-spacing:-.018em;text-
 .lesson h3{font-size:18px;margin:20px 0 3px}
 .lesson p,.platforms p,#download .wrap>p{color:var(--muted);font-size:15px}
 .lesson strong{color:#e5f1ed}
-.lesson p+p,.lesson table+p{margin-top:14px}
-table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}
-th,td{padding:7px 4px 7px 0;border-bottom:1px solid #dfeae420}
-th{color:var(--gold)}
-td{color:#dae7e4}
+.lesson p+p{margin-top:14px}
 .lesson-film{aspect-ratio:16/9;display:grid;place-items:center;width:100%;align-self:center}
 .play{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#03191fbe;border:2px solid #ffcf73;color:#ffe19f;box-shadow:0 0 0 5px #03191f66}
 .play svg{margin-left:4px;width:30px;height:30px}
@@ -210,7 +206,6 @@ dialog[data-type="mode"]{width:min(92vw,680px)}
   .pager{margin-top:10px}
   .tabs{gap:22px}
   .tabs button{font-size:14px}
-  table{font-size:14px}
   .play{height:56px;width:56px}
   .play svg{width:23px;height:23px}
   .shots{gap:10px}
@@ -230,7 +225,7 @@ dialog[data-type="mode"]{width:min(92vw,680px)}
   .intro p{max-width:265px;line-height:1.55}
   .section-heading{gap:10px}
   .tabs{gap:14px}
-  .tabs button,table{font-size:13px}
+  .tabs button{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
