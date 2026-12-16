@@ -151,6 +151,7 @@ dialog::backdrop{background:#000e14df;backdrop-filter:blur(7px)}
 .close{width:35px;height:35px;flex-shrink:0}
 .close svg{width:22px;height:22px}
 .content video,.content img{width:100%;max-height:calc(94dvh - 65px);background:#010d10;object-fit:contain}
+.content video,dialog[data-type="gallery"] .content img{aspect-ratio:16/9}
 dialog[data-type="mode"]{width:min(92vw,680px)}
 .content .copy{padding:24px 6% 30px;color:#d2e1df}
 .copy p+p{margin-top:13px}
@@ -245,6 +246,13 @@ dialog[data-type="mode"]{width:min(92vw,680px)}
   .intro p{max-width:265px;line-height:1.55}
   .section-heading{gap:10px}
   .tabs button{font-size:13px}
+}
+/* Reserve room for wrapped captions so the gallery arrows stay in place. */
+@media(max-width:560px){
+  dialog[data-type="gallery"] .viewer-head h2{display:grid;align-items:center;min-height:2lh;text-wrap:balance}
+}
+@media(max-width:380px){
+  dialog[data-type="gallery"] .viewer-head h2{min-height:3lh}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
