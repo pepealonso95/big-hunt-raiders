@@ -59,11 +59,29 @@ main{overflow:clip;background:radial-gradient(ellipse 68% 690px at 50% 0,#164650
 }
 .hero-art{position:absolute;inset:0;background:url(media/tempest.webp) center 38%/cover no-repeat;z-index:-2}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,#00172070,#03192354 31%,transparent 55%),linear-gradient(0deg,#0218229c,transparent 21%)}
-.intro{width:min(43.2%,820px);margin:clamp(32px,4vw,88px) 0 clamp(32px,4vw,88px) max(5%,calc((100% - 1710px)/2));text-align:center}
+  background:linear-gradient(90deg,#001720a6,#03192361 40%,#01182230),linear-gradient(0deg,#021822bf,transparent 38%)}
+.intro{
+  display:grid;grid-template-columns:46% 50%;column-gap:4%;align-items:center;
+  width:min(90%,1710px);margin:clamp(32px,4vw,88px) auto;text-align:center
+}
+.intro>*{grid-column:1}
+.hero-film{
+  position:relative;grid-area:1 / 2 / 5 / 3;isolation:isolate;padding:4px;
+  border:1px solid #f1c972;border-radius:10px;background:#061a23;
+  box-shadow:0 0 0 3px #02151bbf,0 12px 38px #001016bb,inset 0 0 0 2px #875d294a
+}
+.hero-film video{width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#03191f}
+.hero-toggle{
+  position:absolute;right:15px;bottom:15px;width:44px;height:44px;display:grid;place-items:center;
+  color:var(--paper);background:#031820d9;border:1px solid var(--gold);border-radius:50%;box-shadow:0 2px 8px #0006
+}
+.hero-toggle:hover,.hero-toggle:focus-visible{background:var(--gold);color:var(--deep)}
+.hero-toggle svg{width:18px;height:18px}
 h1{line-height:1}
 h1 img{width:100%;height:auto;filter:drop-shadow(0 7px 6px #0009)}
-.intro p{margin:clamp(18px,1.8vw,36px) 0 clamp(24px,2vw,42px);font:700 clamp(17px,1.45vw,29px)/1.45 Manrope,sans-serif;color:#fff8ea;text-shadow:0 2px 5px #000,0 1px 13px #001620}
+.intro p{margin:clamp(14px,1.5vw,30px) 0 clamp(20px,1.7vw,36px);font:700 clamp(17px,1.45vw,29px)/1.45 Manrope,sans-serif;color:#fff8ea;text-shadow:0 2px 5px #000,0 1px 13px #001620}
+.intro p span{display:block}
+.actions .btn{flex:1 1 0;max-width:214px}
 .actions{justify-content:center;gap:17px;filter:drop-shadow(0 5px 8px #00111588)}
 .systems,.help{justify-content:center;font-size:14px;gap:17px;font-weight:650}
 .systems{margin-top:21px;color:#fcf4de;text-shadow:0 2px 5px #000}
@@ -160,7 +178,7 @@ dialog[data-type="mode"]{width:min(92vw,680px)}
 .viewer-head .arrow{width:35px;height:35px}
 @media(max-width:1140px){
   :root{--header:68px}
-  .intro{width:47%;margin-left:4%}
+  .intro{width:92%;grid-template-columns:47% 50%;column-gap:3%}
   .hero-art{background-position:62% center}
   .bar{gap:15px}
   nav{gap:18px}
@@ -183,7 +201,7 @@ dialog[data-type="mode"]{width:min(92vw,680px)}
   nav a[aria-current]:after{bottom:40%;left:auto;right:8px}
   .hero{min-height:480px}
   .hero-art{background-position:54% 38%}
-  .intro{width:50%;margin-left:3%}
+  .intro{width:94%;grid-template-columns:minmax(334px,1fr) 1fr}
   .intro p{max-width:330px;margin:14px auto 22px;text-wrap:balance}
   .btn:not(.small){min-width:162px;padding:0 12px;gap:8px;font-size:14px;height:49px}
   .actions{gap:10px}
@@ -204,13 +222,16 @@ dialog[data-type="mode"]{width:min(92vw,680px)}
   .bar .brand img{width:37px;height:37px}
   .menu{width:32px}
   .hero{min-height:0;display:block;background:#03191f}
-  .hero-art{height:clamp(300px,82vw,460px);background-position:87% 37%}
-  .hero:before{background:linear-gradient(0deg,#03191f 1%,#03191fa3 17%,transparent 45%);inset:0 0 auto;height:clamp(301px,82vw + 1px,461px)}
-  .intro{margin:0 auto;width:94%;padding:clamp(179px,51vw,280px) 0 54px}
+  .hero-art{background-position:70% 38%}
+  .hero:before{background:linear-gradient(0deg,#03191f 1%,#03191fe0 27%,#03191f33 84%,#03191f80)}
+  .intro{margin:0 auto;width:min(94%,540px);display:block;padding:24px 0 54px}
   .intro h1{width:min(94%,420px);margin:auto}
+  .hero-film{margin:20px auto 0}
+  .hero-toggle{right:12px;bottom:12px;width:38px;height:38px}
+  .hero-toggle svg{width:16px;height:16px}
   .intro p{font-size:clamp(15px,3.55vw,18px);margin:15px auto 21px;max-width:98%}
   .actions{gap:12px}
-  .actions .btn:not(.small){width:46%;max-width:200px;min-width:0;padding:0 4px;font-size:clamp(13px,3.6vw,15px);gap:7px}
+  .actions .btn:not(.small){flex:none;width:46%;max-width:200px;min-width:0;padding:0 4px;font-size:clamp(13px,3.6vw,15px);gap:7px}
   .systems{margin-top:18px;font-size:13px}
   .compass{width:36px;height:36px;bottom:-19px}
   .compass svg{width:31px;height:31px}
@@ -257,8 +278,4 @@ dialog[data-type="mode"]{width:min(92vw,680px)}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-}
-@media(min-width:701px) and (max-width:935px),(max-width:450px){
-  .intro p{max-width:100%;text-wrap:initial}
-  .intro p span{display:block}
 }

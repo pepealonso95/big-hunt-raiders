@@ -84,6 +84,41 @@ const viewer = one('#viewer');
 const content = one('.content');
 const heading = one('#viewer-title');
 const shots = all('.shots img');
+const heroFilm = one('#hero-trailer');
+const heroToggle = one('.hero-toggle');
+let inView = false;
+let wantFilm = !reduceMotion.matches;
+
+function updateFilmControl() {
+  const paused = heroFilm.paused;
+  heroToggle.setAttribute('aria-label', paused ? 'Play silent trailer' : 'Pause trailer');
+  heroToggle.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
+}
+function syncFilm() {
+  if (!wantFilm || !inView || document.hidden || viewer.open) {
+    heroFilm.pause();
+    return;
+  }
+  heroFilm.muted = true;
+  if (!heroFilm.src) heroFilm.src = heroFilm.dataset.src;
+  heroFilm.play().catch(updateFilmControl);
+}
+heroFilm.addEventListener('play', updateFilmControl);
+heroFilm.addEventListener('pause', updateFilmControl);
+heroToggle.onclick = () => {
+  wantFilm = heroFilm.paused;
+  syncFilm();
+};
+reduceMotion.addEventListener('change', () => {
+  wantFilm = !reduceMotion.matches;
+  syncFilm();
+});
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  syncFilm();
+}).observe(heroFilm);
+document.addEventListener('visibilitychange', syncFilm);
+
 let photo = 0;
 function openViewer(type, title, ...children) {
   viewer.dataset.type = type;
@@ -91,6 +126,7 @@ function openViewer(type, title, ...children) {
   viewer.querySelector('.arrows')?.remove();
   content.replaceChildren(...children);
   viewer.showModal();
+  syncFilm();
 }
 viewer.addEventListener('close', () => {
   const video = viewer.querySelector('video');
@@ -100,6 +136,7 @@ viewer.addEventListener('close', () => {
     video.load();
   }
   content.replaceChildren();
+  syncFilm();
 });
 one('.close').onclick = () => viewer.close();
 viewer.onclick = event => {
