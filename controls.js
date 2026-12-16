@@ -12,7 +12,7 @@
     use:   {ps:'Cross', xbox:'A', keys:'E', tip:'Tap to collect loot or the trophy. Hold near a fallen ally to revive them.'},
     map:   {ps:'D-pad up', xbox:'D-pad up', keys:'M', tip:'Check the full island map for your crew and the next objective.'},
     hit:   {ps:'Square', xbox:'X', keys:'J', tip:'Tap for a quick hit or hold to charge. Moving changes your attack.'},
-    skill: {ps:'Triangle', xbox:'Y', keys:'K', tip:'Use your equipped skill. Ardan can charge Whirlwind to hit a crowd.'},
+    skill: {ps:'Triangle', xbox:'Y', keys:'K', tip:'Use your special attack. As Ardan, hold and release to spin through a crowd.'},
     class: {ps:'R2', xbox:'RT', keys:'Left Shift', tip:'As Ardan, hold to guard. Stand still and tap just before impact to parry.'},
     dodge: {ps:'Circle', xbox:'B', keys:'Space', tip:'Tap to dodge or hold to sprint. Attacks and dodges share stamina.'}
   };
