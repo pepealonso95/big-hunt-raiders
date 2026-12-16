@@ -78,8 +78,8 @@ updatePager();
 const modes = [
   ['Hunt monsters, loot treasure and upgrade your armor. Track down your crew’s Keepers and offer their relics at Sunfall Ruins to wake the Sovereign.',
    'Bring the Sovereign’s head to your village circle to win. If your rivals claim it first, intercept their carrier and steal it before they get home.'],
-  ['The two crews share a target of five relics. Take them to Sunfall Ruins to summon the Sovereign.',
-   'Watch the other crew on the way back. The trophy changes hands if the carrier falls and a rival grabs it.'],
+  ['Choose Classic or the smaller Four Winds island in Local play. Online games use Classic. Both crews race to offer five shared relics at Sunfall Ruins.',
+   'Defeat the Sovereign and carry the trophy home. If the carrier falls, either crew can grab it.'],
   ['Explore Tempest Island alone or with up to three friends. Follow the tracks to a Keeper in each of nine regions.',
    'Make your offering at Sunfall Ruins, face the Sovereign together and carry the trophy back to the village.'],
   ['Choose 2v2, 3v3 or 4v4. The first team to score 12 knockouts wins the arena.',

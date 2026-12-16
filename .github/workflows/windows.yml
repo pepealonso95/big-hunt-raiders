@@ -6,9 +6,9 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 8
     env:
-      RELEASE: https://github.com/pepealonso95/big-hunt-raiders/releases/download/v1.0.5
-      SETUP_SHA256: e2792b04e74881b2a9dac7b048a429272cc5df46e59c66876261c3eaf56bbf6e
-      FILE_DIGEST: ef662d425a731ec11e5778d026e6d2aceb6624a63badac5c45c621a1e19bb70e
+      RELEASE: https://github.com/pepealonso95/big-hunt-raiders/releases/download/v1.0.9
+      SETUP_SHA256: 946e0f0aa8e1731354de756c870518e532cab4cb0c7c4f5de68b93aac48fb4eb
+      FILE_DIGEST: 0b5605a69fd4206fb8c0f1074f862cc3ac26c86c69d58d000c6bcedd61b9db77
     steps:
       - name: Retrieve and verify the public installer
         run: |
