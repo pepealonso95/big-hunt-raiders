@@ -1,6 +1,6 @@
 # Big Hunt Raiders
 
-[Play the game](https://pepealonso95.github.io/big-hunt-raiders/) · [Download for Windows or Mac](https://github.com/pepealonso95/big-hunt-raiders/releases/latest) · [Get help](https://pepealonso95.github.io/big-hunt-raiders/support/)
+[Play the game](https://bighuntraiders.com/) · [Download for Windows or Mac](https://github.com/pepealonso95/big-hunt-raiders/releases/latest) · [Get help](https://bighuntraiders.com/support/)
 
 Hunt the boss on Tempest Island. Either crew can take the trophy, even on the run home.
 
