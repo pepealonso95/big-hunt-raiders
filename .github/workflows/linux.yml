@@ -6,8 +6,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
-      URL: https://github.com/pepealonso95/big-hunt-raiders/releases/download/v1.0.9/Big-Hunt-Raiders-Linux-x86_64.tar.gz
-      SHA256: e1e8f9b6c98f1fa338aeedb48d1720b3323f14c5b3e2306d4629f5d065f8868c
+      URL: https://github.com/pepealonso95/big-hunt-raiders/releases/download/v1.0.11/Big-Hunt-Raiders-Linux-x86_64.tar.gz
+      SHA256: a30ceffe4ee9f1e503b76d87e6c36feb37e54984a9fe2e9ec3ee3ce8702b56d1
     steps:
       - name: Check the public download and extract it as a regular user
         run: |
@@ -61,6 +61,17 @@ jobs:
           capture('startup')
           time.sleep(5)
           menu = capture('menu')
+          def key(name):
+              subprocess.run(['xdotool', 'key', '--delay', '400', name], check=True)
+              time.sleep(2)
+          key('F2')
+          focused = capture('updates')
+          button = (805, 27, 928, 63)
+          change = ImageChops.difference(menu.crop(button), focused.crop(button))
+          assert max(ImageStat.Stat(change).mean) > 30, 'F2 did not select the update button'
+          key('Right')
+          capture('website')
+          key('Escape')
           subprocess.run(['xdotool', 'key', '--delay', '400', 'Return'], check=True)
           time.sleep(4)
           capture('play', menu)
@@ -75,6 +86,8 @@ jobs:
           name: linux-screens
           path: |
             Big-Hunt-Raiders/menu.png
+            Big-Hunt-Raiders/updates.png
+            Big-Hunt-Raiders/website.png
             Big-Hunt-Raiders/play.png
             Big-Hunt-Raiders/startup.png
           retention-days: 7
