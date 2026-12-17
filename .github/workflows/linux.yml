@@ -1,0 +1,67 @@
+name: Verify Linux download
+on: workflow_dispatch
+permissions: {}
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      URL: https://github.com/pepealonso95/big-hunt-raiders/releases/download/v1.0.9/Big-Hunt-Raiders-Linux-x86_64.tar.gz
+      SHA256: e1e8f9b6c98f1fa338aeedb48d1720b3323f14c5b3e2306d4629f5d065f8868c
+    steps:
+      - name: Check the public download and extract it as a regular user
+        run: |
+          curl -fsSL --retry 3 "$URL" -o raiders.tar.gz
+          echo "$SHA256  raiders.tar.gz" | sha256sum -c -
+          tar -xzf raiders.tar.gz
+          cd Big-Hunt-Raiders
+          test -x BigHuntRaiders.x86_64
+          file BigHuntRaiders.x86_64 | grep 'ELF 64-bit.*x86-64'
+          ldd ./UnityPlayer.so
+      - name: Set up a virtual display and Mesa software rendering
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth mesa-vulkan-drivers xdotool python3-pil
+      - name: Launch the game and exercise the menu with a keyboard
+        working-directory: Big-Hunt-Raiders
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          xvfb-run -a -s '-screen 0 960x600x24' bash -eu <<'SH'
+          ./BigHuntRaiders.x86_64 -screen-fullscreen 0 -screen-width 960 -screen-height 600 -logFile "$PWD/player.log" &
+          pid=$!
+          trap 'tail -100 player.log; kill "$pid" || true' EXIT
+          for i in {1..75}; do
+            kill -0 "$pid"
+            if grep -q 'Foley ready with' player.log 2>/dev/null; then break; fi
+            sleep 1
+          done
+          grep 'Foley ready with' player.log
+          sleep 8
+          xdotool search --onlyvisible --pid "$pid" windowfocus || xdotool search --onlyvisible --name 'Big Hunt Raiders' windowfocus
+          /usr/bin/python3 - <<'PY'
+          import subprocess, time
+          from PIL import ImageGrab, ImageChops, ImageStat
+          def capture(name):
+              image = ImageGrab.grab().convert('RGB')
+              image.save(name + '.png')
+              assert len(image.getcolors(1 << 20)) > 1000, 'Blank or incomplete game view'
+              return image
+          menu = capture('menu')
+          subprocess.run(['xdotool', 'key', 'Return'], check=True)
+          time.sleep(6)
+          play = capture('play')
+          assert max(ImageStat.Stat(ImageChops.difference(menu, play)).mean) > 5, 'No menu transition'
+          PY
+          kill -0 "$pid"
+          if grep -Ei 'Exception:|Fatal error|Shader error|Missing hero cue|Incomplete Foley|Failed to load.*(\.so|\.dll)' player.log; then exit 1; fi
+          SH
+      - name: Save the rendered screens
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-screens
+          path: |
+            Big-Hunt-Raiders/menu.png
+            Big-Hunt-Raiders/play.png
+          retention-days: 7
