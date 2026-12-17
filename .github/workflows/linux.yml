@@ -37,31 +37,44 @@ jobs:
             sleep 1
           done
           grep 'Foley ready with' player.log
-          sleep 8
-          xdotool search --onlyvisible --pid "$pid" windowfocus || xdotool search --onlyvisible --name 'Big Hunt Raiders' windowfocus
-          /usr/bin/python3 - <<'PY'
-          import subprocess, time
+          window=$(xdotool search --onlyvisible --name 'Big Hunt Raiders' | head -1)
+          xdotool windowfocus "$window"
+          xdotool getwindowgeometry "$window"
+          /usr/bin/python3 -u - "$pid" <<'PY'
+          import os, subprocess, sys, time
           from PIL import ImageGrab, ImageChops, ImageStat
-          def capture(name):
-              image = ImageGrab.grab().convert('RGB')
+          def capture(name, previous=None):
+              # The software renderer compiles shaders after the audio bank loads.
+              for attempt in range(60):
+                  os.kill(int(sys.argv[1]), 0)
+                  image = ImageGrab.grab().convert('RGB')
+                  colors = len(image.getcolors(1 << 20))
+                  changed = previous is None or max(ImageStat.Stat(ImageChops.difference(previous, image)).mean) > 5
+                  if colors > 1000 and changed:
+                      break
+                  time.sleep(2)
+              print(name, 'colors', colors, 'wait', attempt * 2, 'seconds')
               image.save(name + '.png')
-              assert len(image.getcolors(1 << 20)) > 1000, 'Blank or incomplete game view'
+              assert colors > 1000, 'Blank or incomplete game view'
+              assert changed, 'No menu transition'
               return image
+          capture('startup')
+          time.sleep(5)
           menu = capture('menu')
-          subprocess.run(['xdotool', 'key', 'Return'], check=True)
-          time.sleep(6)
-          play = capture('play')
-          assert max(ImageStat.Stat(ImageChops.difference(menu, play)).mean) > 5, 'No menu transition'
+          subprocess.run(['xdotool', 'key', '--delay', '400', 'Return'], check=True)
+          time.sleep(4)
+          capture('play', menu)
           PY
           kill -0 "$pid"
           if grep -Ei 'Exception:|Fatal error|Shader error|Missing hero cue|Incomplete Foley|Failed to load.*(\.so|\.dll)' player.log; then exit 1; fi
           SH
       - name: Save the rendered screens
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: linux-screens
           path: |
             Big-Hunt-Raiders/menu.png
             Big-Hunt-Raiders/play.png
+            Big-Hunt-Raiders/startup.png
           retention-days: 7
