@@ -30,6 +30,10 @@
       track('Download CTA', { placement: item.closest('header') ? 'header' : 'hero' });
       return;
     }
+    if (item.hostname === 'apps.apple.com' && item.pathname.endsWith('/id6847435805')) {
+      track('Download click', { platform: 'iOS', version: 'App Store' });
+      return;
+    }
     const release = item.pathname?.match(/\/releases\/download\/([^/]+)\/Big-Hunt-Raiders-(Windows|Mac|Linux)\b/);
     if (release) {
       track('Download click', { platform: release[2], version: release[1] });
