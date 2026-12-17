@@ -1,6 +1,6 @@
 # Big Hunt Raiders
 
-[Play the game](https://bighuntraiders.com/) · [Download for Windows, Mac or Linux](https://github.com/pepealonso95/big-hunt-raiders/releases/latest) · [Get help](https://bighuntraiders.com/support/)
+[Play the game](https://bighuntraiders.com/) · [Download for iPhone and iPad](https://apps.apple.com/app/big-hunt-raiders/id6847435805) · [Download for Windows, Mac or Linux](https://github.com/pepealonso95/big-hunt-raiders/releases/latest) · [Get help](https://bighuntraiders.com/support/)
 
 [Meet the Raiders](https://bighuntraiders.com/#raiders) and take on the Big Hunt. Bring the Sovereign’s head back to your village to win, even if you have to steal it on the way home.
 

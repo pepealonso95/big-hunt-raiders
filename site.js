@@ -23,25 +23,6 @@ function highlightNav() {
 addEventListener('scroll', highlightNav, {passive:true});
 highlightNav();
 
-// The static mirror uses the same catalog check as the main site.
-async function showAppStore() {
-  if (location.protocol === 'file:') return;
-  const origin = location.hostname === 'pepealonso95.github.io' ? 'https://bighuntraiders.com' : '';
-  const slot = one('.app-store');
-  try {
-    const response = await fetch(origin + '/api/app-store', { referrerPolicy: 'no-referrer' });
-    const { available } = await response.json();
-    if (response.ok && available === false) return;
-    if (!response.ok || available !== true) throw new Error('Store unavailable');
-    const badge = slot.querySelector('template').content.cloneNode(true);
-    one('.systems a').href = badge.querySelector('a').href;
-    slot.replaceChildren(badge);
-  } catch {
-    slot.textContent = 'App Store status unavailable';
-  }
-}
-showAppStore();
-
 const sparks = one('.sparks');
 for (let i = 1; i <= 22; i++) {
   const fleck = document.createElement('i');
